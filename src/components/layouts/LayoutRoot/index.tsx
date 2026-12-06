@@ -3,6 +3,7 @@ import useSafeState from '@/hooks/useSafeState';
 import Head from 'next/head';
 import MetaIcons from '@components/atoms/meta/MetaIcons';
 import Navigation from '@components/organisms/Navigation';
+import SeasonalFlight from '@components/molecules/SeasonalFlight';
 import { TCategory, TConfig, TTag } from '@/types';
 import dynamic from 'next/dynamic';
 import GTM from '@/components/atoms/GTM';
@@ -43,6 +44,7 @@ export const LayoutRoot = ({ children, categories, tags, config }: Props) => {
 
       <div className="l-container">
         <Navigation onSideMenuOpen={handleOpen} isSideMenuOpen={isOpen} />
+        <SeasonalFlight />
         <SideMenu
           onClose={handleClose}
           isOpen={isOpen}

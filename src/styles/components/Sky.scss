@@ -1,0 +1,146 @@
+// ヘッダー背景の青空。雲は横に繰り返すタイルを transform だけで流す(再レイアウト・再描画なし)
+$sky-cloud-back: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='72'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg fill='%23fff' fill-opacity='.55' filter='url(%23b)'%3E%3Cellipse cx='80' cy='46' rx='64' ry='12'/%3E%3Cellipse cx='64' cy='36' rx='26' ry='14'/%3E%3Cellipse cx='100' cy='32' rx='30' ry='18'/%3E%3Cellipse cx='330' cy='24' rx='50' ry='9'/%3E%3Cellipse cx='350' cy='17' rx='22' ry='10'/%3E%3Cellipse cx='560' cy='52' rx='80' ry='13'/%3E%3Cellipse cx='540' cy='42' rx='30' ry='16'/%3E%3Cellipse cx='584' cy='38' rx='36' ry='20'/%3E%3C/g%3E%3C/svg%3E";
+$sky-cloud-front: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='72'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.5'/%3E%3C/filter%3E%3Cg fill='%23fff' fill-opacity='.9' filter='url(%23b)'%3E%3Cellipse cx='150' cy='62' rx='90' ry='14'/%3E%3Cellipse cx='118' cy='50' rx='34' ry='20'/%3E%3Cellipse cx='162' cy='44' rx='40' ry='26'/%3E%3Cellipse cx='204' cy='54' rx='30' ry='16'/%3E%3Cellipse cx='430' cy='30' rx='44' ry='9'/%3E%3Cellipse cx='446' cy='23' rx='20' ry='11'/%3E%3C/g%3E%3C/svg%3E";
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2f7fd3 0%, #5fa8e8 55%, #a9d6f6 100%);
+  pointer-events: none;
+
+  &_clouds {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(100% + var(--tile));
+    background: url($sky-cloud-back) repeat-x left bottom / var(--tile) 72px;
+    animation: sky-drift var(--speed) linear infinite;
+    will-change: transform;
+
+    &--back {
+      --tile: 720px;
+      --speed: 120s;
+    }
+    &--front {
+      --tile: 560px;
+      --speed: 55s;
+      background-image: url($sky-cloud-front);
+    }
+  }
+}
+
+@keyframes sky-drift {
+  from {
+    transform: translate3d(calc(var(--tile) * -1), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+// 季節の飛来物。画面全体の上に重ね、一度横切ったら DOM ごと消す
+.sky-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  overflow: hidden;
+  pointer-events: none;
+
+  &_item {
+    position: absolute;
+    top: var(--y);
+    left: 0;
+    animation: sky-cross var(--dur) linear var(--delay) 1 both;
+    will-change: transform;
+  }
+
+  &_body {
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    animation: sky-flutter var(--spin) ease-in-out infinite alternate;
+  }
+
+  &--winter &_body {
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 45%, rgba(255, 255, 255, 0.6) 70%);
+    box-shadow: 0 0 3px rgba(70, 110, 160, 0.55);
+    animation-name: sky-sway;
+  }
+
+  &--summer &_item {
+    animation-name: sky-swoop;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.4, 1);
+  }
+  &--summer &_body {
+    width: calc(var(--size) * 1.5);
+    height: var(--size);
+    animation: none;
+  }
+}
+
+.sky-swallow_wings {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: sky-flap 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes sky-cross {
+  from {
+    transform: translate3d(-8vw, 0, 0);
+  }
+  to {
+    transform: translate3d(108vw, var(--dy), 0);
+  }
+}
+
+@keyframes sky-swoop {
+  0% {
+    transform: translate3d(-12vw, 0, 0);
+  }
+  45% {
+    transform: translate3d(42vw, var(--dy), 0);
+  }
+  100% {
+    transform: translate3d(112vw, calc(var(--dy) * -0.6), 0);
+  }
+}
+
+@keyframes sky-flutter {
+  from {
+    transform: translateY(-6px) rotate(var(--r0)) rotateY(0deg);
+  }
+  to {
+    transform: translateY(6px) rotate(var(--r1)) rotateY(160deg);
+  }
+}
+
+@keyframes sky-sway {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes sky-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky_clouds {
+    animation: none;
+  }
+  .sky-flight {
+    display: none;
+  }
+}

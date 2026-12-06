@@ -4,6 +4,7 @@ import { Flex, Box, LinkBox, LinkOverlay, IconButton } from '@chakra-ui/react';
 import { AiOutlineMenuFold, AiOutlineMenuUnfold } from 'react-icons/ai';
 import useScrollPosition from '@react-hook/window-scroll';
 import { useDebouncedCallback } from 'use-debounce';
+import SkyBackdrop from '@components/atoms/SkyBackdrop';
 
 type Props = {
   onSideMenuOpen: () => void;
@@ -25,6 +26,7 @@ export const Navigation = ({ onSideMenuOpen, isSideMenuOpen }: Props) => {
 
   return (
     <nav id="js-nav" className={`l-header${scrolled ? ' is-scrolled' : ''}`}>
+      <SkyBackdrop />
       <Flex align="center" justify="flex-start" w="100%">
         <Box>
           <LinkBox>

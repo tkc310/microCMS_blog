@@ -13,15 +13,15 @@
   width: 100%;
   height: $height-header-pc;
   padding: 0 64px;
-  border-bottom: 1px solid $border-color-header;
+  overflow: hidden;
   box-sizing: border-box;
-  transition: background-color 300ms linear;
-  background-color: $bg-color-header;
+  transition: box-shadow 300ms linear;
   color: #fff;
+  text-shadow: 0 1px 3px rgba(10, 40, 80, 0.7), 0 0 10px rgba(10, 40, 80, 0.35);
 
+  // 背景は SkyBackdrop の青空。スクロール後は影だけ付けて本文と区切る
   &.is-scrolled {
-    background-color: $bg-color-header-scrolled;
-    color: $color-font-base;
+    box-shadow: 0 2px 12px rgba(16, 52, 96, 0.25);
   }
 
   @include mobile {
